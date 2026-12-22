@@ -36,6 +36,8 @@ If you find this project useful, please star it. It is the greatest appreciation
 
 ## Top News <img width=8% src="./docs/img/new.gif"/>
 
+**`2026-12-22`**: The `upgrade-insightface` branch updates SimSwap for current dependency versions and Python 3.12: PyTorch 2.6+ checkpoint loading (`weights_only`), numpy 2.x, insightface 2.x, moviepy 2.x. See [requirements.txt](./requirements.txt) and [Preparation](./docs/guidance/preparation.md). The old OneDrive link for the insightface models is dead — use `./download-weights.sh` or the [antelopev2 release](https://github.com/deepinsight/insightface/releases/download/v0.7/antelopev2.zip) instead.
+
 **`2023-09-26`**: We fixed bugs in colab!
 
 **`2023-04-25`**: We fixed the "AttributeError: 'SGD' object has no attribute 'defaults' now" bug. If you have already downloaded **arcface_checkpoint.tar**, please **download it again**. Also, you also need to update the scripts in ```./models/```.
@@ -65,16 +67,12 @@ If you find this project useful, please star it. It is the greatest appreciation
 
 
 ## Dependencies
-- python3.6+
-- pytorch1.5+
-- torchvision
-- opencv
-- pillow
-- numpy
-- imageio
-- moviepy
-- insightface
-- ***timm==0.5.4***
+- python 3.12 (verified; older python 3.6+ works with older dependency versions)
+- pinned, verified working set in [requirements.txt](./requirements.txt) (PyTorch 2.16, insightface 2.2, onnxruntime 1.32, numpy 2.5, opencv 5.1, moviepy 2.2):
+```
+pip install -r requirements.txt
+```
+- ***timm==0.5.4*** (training only)
 
 ## Training
 

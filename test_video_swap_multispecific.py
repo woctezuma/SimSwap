@@ -1,7 +1,7 @@
 
 import cv2
 import torch
-import fractions
+import math
 from PIL import Image
 import torch.nn.functional as F
 from torchvision import transforms
@@ -12,7 +12,7 @@ from util.videoswap_multispecific import video_swap
 import os
 import glob
 
-def lcm(a, b): return abs(a * b) / fractions.gcd(a, b) if a and b else 0
+def lcm(a, b): return abs(a * b) / math.gcd(a, b) if a and b else 0
 
 transformer = transforms.Compose([
         transforms.ToTensor(),

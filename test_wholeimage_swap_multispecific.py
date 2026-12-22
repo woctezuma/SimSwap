@@ -9,7 +9,7 @@ Description:
 
 import cv2
 import torch
-import fractions
+import math
 import numpy as np
 from PIL import Image
 import torch.nn.functional as F
@@ -25,7 +25,7 @@ from util.norm import SpecificNorm
 import glob
 from parsing_model.model import BiSeNet
 
-def lcm(a, b): return abs(a * b) / fractions.gcd(a, b) if a and b else 0
+def lcm(a, b): return abs(a * b) / math.gcd(a, b) if a and b else 0
 
 transformer_Arcface = transforms.Compose([
         transforms.ToTensor(),
@@ -160,7 +160,7 @@ if __name__ == '__main__':
                 net = BiSeNet(n_classes=n_classes)
                 net.cuda()
                 save_pth = os.path.join('./parsing_model/checkpoint', '79999_iter.pth')
-                net.load_state_dict(torch.load(save_pth))
+                net.load_state_dict(torch.load(save_pth, weights_only=False))
                 net.eval()
             else:
                 net =None
