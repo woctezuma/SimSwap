@@ -31,7 +31,7 @@ class UIModel(BaseModel):
         print('---------- Networks initialized -------------')
 
     def toTensor(self, img, normalize=False):
-        tensor = torch.from_numpy(np.array(img, np.int32, copy=False))
+        tensor = torch.from_numpy(np.asarray(img, dtype=np.int32))
         tensor = tensor.view(1, img.size[1], img.size[0], len(img.mode))    
         tensor = tensor.transpose(1, 2).transpose(1, 3).contiguous()
         if normalize:

@@ -2,20 +2,17 @@
 # Preparation
 
 ### Installation
-**We highly recommand that you use Anaconda for Installation**
+**We recommend that you use Anaconda (or venv) with Python 3.12 for installation**
 ```
-conda create -n simswap python=3.6
+conda create -n simswap python=3.12
 conda activate simswap
-conda install pytorch==1.8.0 torchvision==0.9.0 torchaudio==0.8.0 cudatoolkit=10.2 -c pytorch
-(option): pip install --ignore-installed imageio
-pip install insightface==0.2.1 onnxruntime moviepy
-(option): pip install onnxruntime-gpu  (If you want to reduce the inference time)(It will be diffcult to install onnxruntime-gpu , the specify version of onnxruntime-gpu may depends on your machine and cuda version.)
+pip install -r requirements.txt
 ```
-- ***We have now updated the prepare document. The main change gpu version of onnx is supported now. If you have configured the environment before, now use pip install onnxruntime-gpu ,You can increase the computing speed.***
-- We use the face detection and alignment methods from **[insightface](https://github.com/deepinsight/insightface)** for image preprocessing. Please download the relative files and unzip them to ./insightface_func/models from [this link](https://onedrive.live.com/?authkey=%21ADJ0aAOSsc90neY&cid=4A83B6B633B029CC&id=4A83B6B633B029CC%215837&parId=4A83B6B633B029CC%215834&action=locate).
-- We use the face parsing from **[face-parsing.PyTorch](https://github.com/zllrunning/face-parsing.PyTorch)** for image postprocessing. Please download the relative file and place it in ./parsing_model/checkpoint from [this link](https://drive.google.com/file/d/154JgKpzCPW82qINcVieuPH3fZ2e0P812/view).
-- The pytorch and cuda versions above are most recommanded. They may vary.
-- Using insightface with different versions is not recommanded. Please use this specific version.
+- `requirements.txt` pins the dependency versions this branch is tested with (PyTorch 2.16, insightface 2.2, onnxruntime 1.32, numpy 2.5, opencv 5.1, moviepy 2.2). For GPU inference, install the CUDA build of PyTorch matching your CUDA version (see the comment at the top of `requirements.txt`).
+- (option): `pip install onnxruntime-gpu` instead of `onnxruntime` to reduce the face-detection inference time (the specific version of onnxruntime-gpu may depend on your machine and CUDA version).
+- On headless servers without X libraries, replace `opencv-python` with `opencv-python-headless` (same version).
+- We use the face detection and alignment methods from **[insightface](https://github.com/deepinsight/insightface)** for image preprocessing. Download [antelopev2.zip](https://github.com/deepinsight/insightface/releases/download/v0.7/antelopev2.zip) and place the `.onnx` files in `./insightface_func/models/antelope/` — only the detection model `scrfd_10g_bnkps.onnx` is actually used, so extracting just that file is enough. `./download-weights.sh` does this automatically.
+- We use the face parsing from **[face-parsing.PyTorch](https://github.com/zllrunning/face-parsing.PyTorch)** for image postprocessing (only needed with `--use_mask`). Please download the relative file and place it in ./parsing_model/checkpoint from [this link](https://drive.google.com/file/d/154JgKpzCPW82qINcVieuPH3fZ2e0P812/view).
 - These settings are tested valid on both Windows and Ubuntu.
 
 ### Pretrained model

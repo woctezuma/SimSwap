@@ -1,0 +1,20 @@
+# Verified working set (Python 3.12, CPU and CUDA builds of torch).
+# For GPU, install the CUDA build of torch/torchvision matching your CUDA version:
+#   pip install torch==2.16.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu126
+torch==2.16.0
+torchvision==0.29.2
+numpy==2.5.5
+insightface==2.2
+onnx==1.24.0
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+pillow==11.3.0
+imageio==2.39.0
+imageio-ffmpeg==0.8.2
+moviepy==2.2.1
+scikit-image==0.26.0
+scipy==1.18.1
+matplotlib==3.11.2
+tqdm==4.70.2
+# Training only (projector in pg_modules/), not needed for inference:
+# timm==0.5.4

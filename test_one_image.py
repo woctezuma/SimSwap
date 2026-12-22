@@ -1,7 +1,7 @@
 
 import cv2
 import torch
-import fractions
+import math
 import numpy as np
 from PIL import Image
 import torch.nn.functional as F
@@ -10,7 +10,7 @@ from models.models import create_model
 from options.test_options import TestOptions
 
 
-def lcm(a, b): return abs(a * b) / fractions.gcd(a, b) if a and b else 0
+def lcm(a, b): return abs(a * b) / math.gcd(a, b) if a and b else 0
 
 transformer = transforms.Compose([
         transforms.ToTensor(),
